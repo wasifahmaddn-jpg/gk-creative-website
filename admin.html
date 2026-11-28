@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GK Creative - Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+  <span class="brand">GK Creative Admin</span>
+  <a href="index.html" target="_blank">View site</a>
+  <button data-theme-toggle aria-label="Dark or light mode">◐</button>
+  <button id="logout" hidden>Logout</button>
+</div></header>
+<main class="wide"><nav class="tabs" id="tabs" hidden></nav><div id="app"><p class="empty">Loading…</p></div></main>
+<dialog id="preview"><div id="previewBody"></div><button onclick="this.closest('dialog').close();document.getElementById('previewBody').innerHTML=''">Close preview</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

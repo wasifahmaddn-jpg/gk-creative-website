@@ -1,0 +1,73 @@
+WEBSITE CHALANE KA TAREEQA
+
+Folder ki files:
+  index.html, app.js   = public website
+  admin.html, admin.js = admin dashboard
+  common.js, style.css = dono ka mushtarka code aur design
+  config.js            = yahan aap ki 2 keys aayengi
+  schema.sql           = database
+
+STEP 0: ZIP ko extract (unzip) karein. Computer par karna zyada aasan hai.
+
+STEP 1: SUPABASE (database)
+1. supabase.com par free account banayein, phir "New project".
+2. Left menu: SQL Editor > New query. schema.sql ki POORI file paste karke "Run".
+   "Success" aana chahiye. Ye file sirf ek baar chalani hai.
+
+STEP 2: ADMIN ACCOUNT
+1. Authentication > Users > Add user > Create new user.
+   Wahi email rakhein jis se Supabase account banaya hai, mazboot password,
+   aur "Auto Confirm User" on rakhein.
+2. SQL Editor mein ye chalayein (apni email likhein):
+
+   insert into public.admins select id from auth.users where email = 'YOUR@EMAIL.COM';
+
+3. Authentication ki sign-in settings mein "Allow new users to sign up" OFF karein.
+
+STEP 3: KEYS
+1. Project Settings se Project URL aur API Keys mein "publishable" (ya "anon") key copy karein.
+   (URL project ke "Connect" button mein bhi milta hai.)
+2. config.js ko Notepad mein khol kar dono paste karein aur save karein.
+   KHABARDAR: "secret" ya "service_role" key kabhi na daalein.
+
+STEP 4: WEBSITE ONLINE KAREIN
+1. app.netlify.com/drop kholein aur free account banayein.
+2. Poora website folder (jis mein index.html hai) drag karke chhor dein.
+3. Aap ko link mil jayega.
+   Public website:  https://aap-ki-site.netlify.app/
+   Admin dashboard: https://aap-ki-site.netlify.app/admin.html
+4. Baad mein koi file badlein to poora folder dobara deploy karein
+   (usi site ke "Deploys" page par), taake link wahi rahe.
+
+STEP 5: PASSWORD RESET
+Supabase > Authentication > URL Configuration:
+   Site URL     = https://aap-ki-site.netlify.app/admin.html
+   Redirect URLs = https://aap-ki-site.netlify.app/admin.html
+Supabase ki free built-in email ki limit bahut kam hai, aur ye aam tor par sirf
+aap ki Supabase team ki email par jati hai. Isi liye Step 2 mein wahi email rakhi.
+
+STEP 6: TEST
+[ ] Admin login
+[ ] Text + photo ki post "Publish now" karein, public site par dekhein
+[ ] YouTube link wali post
+[ ] Post Edit karein, Delete karein, Trash se Restore karein
+[ ] Mobile se Like karein, dashboard mein count dekhein
+[ ] Comment karein, admin mein Approve karein
+[ ] Draft aur Schedule post public ko nazar NA aaye (waqt aane tak)
+[ ] Trash se "Delete forever" karke Storage mein check karein ke file hat gayi
+
+ZAROORI BAATEIN
+- Free Supabase: 1 GB storage, har file 50 MB tak. Lambi videos YouTube par daalein.
+- Free project 1 hafta istemal na ho to pause ho jata hai; dashboard se dobara chalu karein.
+- Photos upload se pehle khud chhoti ho jati hain.
+- Draft post public ko nazar nahi aati, lekin us ki uploaded file ka direct link
+  jis ke paas ho wo file khol sakta hai. Khufiya files upload na karein.
+- Likes: ek browser se ek like. Doosre browser se dobara like ho sakta hai.
+  Spam limit basic hai, fake likes/views/comments poori tarah nahi rukte.
+- Is saday version mein: har post ka alag Google SEO / social preview aur sitemap
+  nahi hai (links # wale hain). Upload ka percentage nahi, sirf "File 1 / 3" dikhta hai.
+- Chart mein sirf wo likes ginte hain jo abhi tak hataye nahi gaye.
+- Comments page par taaza 200 comments dikhte hain (pending sab se pehle).
+
+ERROR AAYE to error ka screenshot ya poora message mujhe bhej dein
+(password ya secret key na bhejein).
